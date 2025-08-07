@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Great+Vibes&display=swap"
+        rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/17a4dc049a.js" crossorigin="anonymous"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 100px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+        }
+
+        .nav-links ul li a {
+            text-decoration: none;
+            color: #1F2B45;
+            /* font-weight: 500; */
+        }
+
+
+
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            height: 10px;
+            width: 40px;
+            background-color: #1F2B45;
+            border-radius: 2px;
+            transition: all 0.4s ease;
+        }
+
+
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 14px);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -14px);
+        }
+
+        .btn-primary {
+            padding: 10px 20px;
+            background-color: #1F2B45;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.98rem;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            color: #1F2B45;
+            background-color: transparent;
+            padding: 10px 20px;
+            border: 1px solid #1F2B45;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: color 0.3s ease-in-out;
+            font-size: 0.98rem;
+            text-decoration: none;
+        }
+
+
+        .btn-secondary:hover {
+            color: #fff;
+            z-index: 2;
+        }
+
+
+        .btn-secondary::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 0%;
+            height: 100%;
+            border-radius: 8px;
+            background-color: #1F2B45;
+            transition: width 0.5s ease-in-out;
+            z-index: -1;
+        }
+
+        .btn-secondary:hover::after {
+            width: 100%;
+            /* color: #fff; */
+        }
+
+        .signup-wrapper {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+            padding: 30px;
+            margin: 3rem auto;
+        }
+
+        .video-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .video-section video {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .video-text {
+            font-size: 15px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .form-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1F2B45;
+        }
+
+        .form-container input,
+        .form-container select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        #error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .bt {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bt button {
+            position: relative;
+            padding: 12px 20px;
+            background-color: #1F2B45;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .bt button:hover:not(:disabled) {
+            background-color: #0e1b2a;
+        }
+
+        button:disabled {
+            background: #ccc;
+            box-shadow: none;
+            color: #666;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            position: absolute;
+            display: none;
+        }
+
+        button.loading .spinner {
+            display: block;
+        }
+
+        button.loading .btn-text {
+            visibility: hidden;
+        }
+
+        .spinner div {
+            width: 5px;
+            height: 5px;
+            background-color: #1F2B45;
+            border-radius: 50%;
+            position: absolute;
+            animation: spinner-fade 1.2s linear infinite;
+        }
+
+        .spinner div:nth-child(1) {
+            top: 0px;
+            left: 10px;
+            animation-delay: 0s;
+        }
+
+        .spinner div:nth-child(2) {
+            top: 3px;
+            left: 17px;
+            animation-delay: 0.15s;
+        }
+
+        .spinner div:nth-child(3) {
+            top: 10px;
+            left: 20px;
+            animation-delay: 0.3s;
+        }
+
+        .spinner div:nth-child(4) {
+            top: 17px;
+            left: 17px;
+            animation-delay: 0.45s;
+        }
+
+        .spinner div:nth-child(5) {
+            top: 20px;
+            left: 10px;
+            animation-delay: 0.6s;
+        }
+
+        .spinner div:nth-child(6) {
+            top: 17px;
+            left: 3px;
+            animation-delay: 0.75s;
+        }
+
+        .spinner div:nth-child(7) {
+            top: 10px;
+            left: 0px;
+            animation-delay: 0.9s;
+        }
+
+        .spinner div:nth-child(8) {
+            top: 3px;
+            left: 3px;
+            animation-delay: 1.05s;
+        }
+
+
+        #account {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        #account a {
+            color: #1F2B45;
+            text-decoration: none;
+        }
+
+        .footer-section {
+            background-color: white;
+            padding: 60px 0 40px 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+
+
+
+        .footer-brand p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            border-color: #333;
+            color: #333;
+        }
+
+        .footer-column h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1F2B45;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #666;
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #333;
+        }
+
+        .contact-info {
+            color: #444;
+            font-size: 15px;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-icon {
+            min-width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #7C7D7F;
+            color: #888888;
+            font-size: 18px;
+            background-color: transparent;
+            border-radius: 50%;
+        }
+
+        /* .contact-info p {
+    margin-bottom: 15px;
+} */
+
+        .footer-bottom {
+            border-top: 1px solid #eee;
+            padding: 30px 0;
+            background-color: white;
+        }
+
+        .footer-bottom-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #333;
+        }
+
+
+
+
+
+
+
+
+
+        @keyframes spinner-fade {
+
+            0%,
+            39%,
+            100% {
+                opacity: 0.3;
+            }
+
+            40% {
+                opacity: 1;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+        @media (max-width: 768px) {
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #fff;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: transform 0.4s ease, opacity 0.4s ease;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-links ul {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .signup-wrapper {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .video-section,
+            .form-container {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .video-text {
+                font-size: 14px;
+                padding: 0 10px;
+            }
+
+            .bt button {
+                font-size: 15px;
+                padding: 10px 16px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0 20px;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .signup-wrapper {
+                padding: 15px;
+                gap: 20px;
+            }
+
+            .form-container h2 {
+                font-size: 1.5rem;
+            }
+
+            .form-container input,
+            .form-container select {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .bt button {
+                font-size: 14px;
+                padding: 10px 14px;
+            }
+
+            .video-text {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo"><img src="ChatGPT_Image_Aug_2__2025__07_30_25_PM-removebg-preview.png" alt=""></div>
+        <div id="toggle-btn" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Properties</a></li>
+                <li><a href="#">Find an Agent</a></li>
+            </ul>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-primary">Contact Us</button>
+            <button onclick="signIn()" class="btn-secondary">Sign In</button>
+        </div>
+    </nav>
+    <div class="signup-wrapper">
+        <div class="video-section">
+            <video src="luxryhouse.mp4" autoplay muted loop></video>
+            <p class="video-text">
+                This video showcases the comfort and serenity of our homes — experience modern living tailored to your
+                lifestyle.
+            </p>
+        </div>
+
+        <div class="form-container">
+            <h2>Create Account</h2>
+            <div>
+                <input type="text" placeholder="First Name" id="firstName" />
+                <input type="text" placeholder="Last Name" id="lastName" />
+                <input type="email" placeholder="Email Address" id="email" />
+                <input type="password" placeholder="Password" oninput="testValue()" id="password" />
+                <p id="error"></p>
+
+                <select required id="role">
+                    <option value="" disabled selected>Sign in as...</option>
+                    <option value="buyer">Buyer</option>
+                    <option value="seller">Agent</option>
+                </select>
+
+                <div class="bt">
+                    <button onclick="signUp(event)" id="signUpBtn">
+                        <span class="btn-text">Create Account</span>
+                        <div class="spinner">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </button>
+                </div>
+
+                <p id="account">Already have an account? <a href="login-page.html">Log In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-section">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">Roto Homes and Luxury</div>
+                <p>Roto Homes and Luxury Real Estate delivers personalized service and market expertise to help families
+                    and investors
+                    find ideal properties since 2010.</p>
+                <div class="social-icons">
+                    <a href="" class="social-icon" target="_blank" aria-label="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M22.46 6.003c-.77.342-1.6.572-2.47.676a4.27 4.27 0 001.88-2.356 8.56 8.56 0 01-2.71 1.034 4.25 4.25 0 00-7.29 3.874 12.05 12.05 0 01-8.75-4.44 4.25 4.25 0 001.32 5.67 4.2 4.2 0 01-1.92-.53v.05a4.26 4.26 0 003.41 4.17 4.3 4.3 0 01-1.92.07 4.26 4.26 0 003.98 2.96A8.54 8.54 0 012 19.54a12.07 12.07 0 006.29 1.84c7.55 0 11.68-6.26 11.68-11.68 0-.18-.01-.36-.02-.54A8.35 8.35 0 0024 5.5a8.6 8.6 0 01-2.54.703z" />
+                        </svg>
+                    </a>
+
+                    <a href="" class="social-icon" target="_blank" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M19.615 3.184A3.53 3.53 0 0 0 17.25 2H6.75a3.53 3.53 0 0 0-2.366.942A3.598 3.598 0 0 0 3.342 5.25c-.166.954-.249 2.198-.249 3.75v6c0 1.552.083 2.796.249 3.75.15.947.574 1.748 1.042 2.308.468.56 1.046.942 1.367 1.126.585.327 1.23.492 1.82.496h10.5a3.53 3.53 0 0 0 2.365-.942 3.598 3.598 0 0 0 1.043-2.308c.166-.954.249-2.198.249-3.75v-6c0-1.552-.083-2.796-.249-3.75a3.6 3.6 0 0 0-1.043-2.308zM9.75 15.75V8.25L16.5 12l-6.75 3.75z" />
+                        </svg>
+                    </a>
+
+                    <a href="https://instagram.com/yourprofile" class="social-icon" target="_blank"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm10.5 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 7a5 5 0 1 0 .001 10.001A5 5 0 0 0 12 7zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" />
+                        </svg>
+                    </a>
+
+                    <a href="" class="social-icon" target="_blank" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M20.447 20.452H17.24v-5.356c0-1.276-.022-2.92-1.778-2.92-1.78 0-2.053 1.388-2.053 2.822v5.454h-3.208V9h3.08v1.561h.045c.43-.814 1.483-1.67 3.054-1.67 3.264 0 3.867 2.15 3.867 4.943v6.618zM5.337 7.433a1.86 1.86 0 1 1 0-3.72 1.86 1.86 0 0 1 0 3.72zM6.837 20.452H3.837V9h3v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.228.792 24 1.771 24h20.451C23.2 24 24 23.228 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+                        </svg>
+                    </a>
+
+                    <a href="" class="social-icon" target="_blank" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M22.675 0H1.325C.593 0 0 .594 0 1.326V22.67c0 .73.593 1.324 1.325 1.324h11.483V14.708h-3.13v-3.62h3.13V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.1 2.794.143v3.24l-1.917.001c-1.504 0-1.796.715-1.796 1.763v2.312h3.587l-.467 3.62h-3.12V24h6.116c.73 0 1.324-.593 1.324-1.324V1.325C24 .593 23.405 0 22.675 0z" />
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>Get In Touch</h3>
+                <div class="contact-info">
+                    <div class="info-row">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <p>27 Unity Crescent, Jabi District, Abuja, FCT Nigeria.</p>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <p>+234 7072 3269 34<br>+234 9168 7368 60</p>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <p>rotoHomesandluxuryenterprise.ng<br>info.rotohomesandluxuryenterprise.ng</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Featured Properties</a></li>
+                    <li><a href="#">About Roto Homes and Luxury</a></li>
+                    <li><a href="#">Find Agent</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Resource</h3>
+                <ul>
+                    <li><a href="#">Transparent Process</a></li>
+                    <li><a href="#">Clients Success Stories</a></li>
+                    <li><a href="#">Personalized Services</a></li>
+                    <li><a href="#">Community Involvement</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <div class="copyright">
+                    Copyright ©2025 Roto Homes and Luxury. All rights reserved
+                </div>
+                <div class="footer-links">
+                    <a href="#">Terms of service</a>
+                    <a href="#">Privacy policy</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBZ9YvJmU11xYwZebHg5k5Hg2nK3qB62WI",
+        authDomain: "real-estate-ec94d.firebaseapp.com",
+        projectId: "real-estate-ec94d",
+        storageBucket: "real-estate-ec94d.appspot.com",
+        messagingSenderId: "279006164727",
+        appId: "1:279006164727:web:fd0b28e7deaf5c85f845f2"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+
+    let spinner = document.querySelector('.spinner')
+
+    const toggleBtn = document.getElementById("toggle-btn");
+    const navLinks = document.querySelector(".nav-links");
+
+    toggleBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        toggleBtn.classList.toggle("open");
+    });
+
+    function signUp(ev) {
+        ev.preventDefault();
+
+        const button = ev.target;
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const role = document.getElementById('role').value;
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const error = document.getElementById('error');
+        const spinner = document.querySelector('.spinner');
+        const btnText = button.querySelector(".btn-text");
+
+        error.innerHTML = '';
+        error.className = '';
+
+        button.disabled = true;
+        // btnText.style.display = "none";
+        spinner.style.display = 'block';
+
+
+
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        // const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{6}$/;
+
+        if (!email || !firstName || !lastName || !role || !password) {
+            setTimeout(() => {
+                alert('All fields are mandatory');
+                spinner.style.display = "none";
+                // btnText.style.display = "inline";
+                button.disabled = false;
+            }, 5000);
+            return;
+        }
+
+        if (!emailRegex.test(email)) {
+            setTimeout(() => {
+                alert('Invalid email format');
+                spinner.style.display = "none";
+                // btnText.style.display = "inline";
+                button.disabled = false;
+            }, 5000);
+            return;
+        }
+
+        // if (!passwordRegex.test(password)) {
+        //     setTimeout(() => {
+        //         alert('Password must be exactly 6 characters long and contain uppercase, lowercase letters, and a number');
+        //         button.disabled = false;
+        //         spinner.style.display = 'none';
+        //     }, 5000);
+        //     return;
+        // }
+
+
+        firebase.auth().createUserWithEmailAndPassword(email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+                return firebase.firestore().collection('users').doc(user.uid).set({
+                    email: email,
+                    role: role,
+                    firstname: firstName,
+                    lastname: lastName
+                });
+            })
+            .then(() => {
+                setTimeout(() => {
+                    spinner.style.display = "none";
+                    // btnText.style.display = "inline";
+                    button.disabled = false;
+                    alert('Signed up successfully!');
+                    window.location.href = 'login-page.html';
+                }, 400);
+            })
+            .catch((error) => {
+                setTimeout(() => {
+                    spinner.style.display = "none";
+                    // btnText.style.display = "inline";
+                    button.disabled = false;
+                    alert(error.message);
+                }, 400);
+            });
+    }
+
+
+
+
+
+    function testValue() {
+        let password = document.getElementById('password').value.trim()
+        let strongPasswordPattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^\w\s]).{8,20}$/;
+        let capsPattern = /[A-Z]/;
+        let lowerCasePattern = /[a-z]/;
+        let numberPattern = /[0-9]/;
+        let symbolPattern = /[^\w\s]/;
+
+        if (strongPasswordPattern.test(password)) {
+            error.style.color = 'white'
+            error.innerHTML = 'strong password'
+            error.className = 'error-good'
+        } else {
+            error.style.color = '#FF4C4C'
+            if (!capsPattern.test(password)) {
+                error.innerHTML = 'not a strong password, add at least one capital letter'
+                error.className = 'error-bad'
+            } else if (!lowerCasePattern.test(password)) {
+                error.innerHTML = 'not a strong password,add at least one lowercase letter'
+                error.className = 'error-bad'
+            } else if (!numberPattern.test(password)) {
+                error.innerHTML = 'not a strong password,add at least one number'
+                error.className = 'error-bad'
+            }
+            else if (!symbolPattern.test(password)) {
+                error.innerHTML = 'not a strong password, add at least one symbol'
+                error.className = 'error-bad'
+            } else {
+                error.innerHTML = 'not a strong password, ensure its at least 8 characters'
+                error.className = 'error-bad'
+            }
+        }
+
+    }
+    // testValue()
+
+
+</script>

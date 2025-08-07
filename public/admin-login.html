@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Log In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+
+
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+
+    main {
+        position: relative;
+        width: 100%;
+        font-family: "Nunito", sans-serif;
+    }
+
+    /* main::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 134%;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 0;
+    } */
+
+    nav {
+        position: sticky;
+        top: 0;
+        background-color: #061c2b;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        font-family: 'Playfair Display', serif;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        z-index: 50;
+    }
+
+    /* nav-left {
+        display: flex;
+        flex-direction: column;
+        color: #fff;
+    } */
+
+    .brand-name {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #ffffff;
+    }
+
+    .brand-name .luxury-word {
+        color: #bfa14b;
+    }
+
+    .brand-tagline {
+        font-family: 'Great Vibes', cursive;
+        font-size: 1.2rem;
+        color: #ccc;
+    }
+
+
+    .nav-links {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .nav-links li a {
+        position: relative;
+        text-decoration: none;
+        color: #ffffff;
+        font-size: 1rem;
+        padding-bottom: 3px;
+        transition: color 0.3s ease;
+    }
+
+    .nav-links li a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 0%;
+        background-color: #bfa14b;
+        transition: width 0.3s ease;
+    }
+
+    .nav-links li a:hover {
+        color: #bfa14b;
+    }
+
+    .nav-links li a:hover::after {
+        width: 100%;
+    }
+
+    .video-content {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        z-index: -1;
+    }
+
+    .video-content video {
+        min-width: 100%;
+        min-height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .video-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1;
+    }
+
+
+    .form-container {
+        position: relative;
+        z-index: 1;
+        backdrop-filter: blur(15px);
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 20px;
+        margin: 30px auto;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 350px;
+        color: #fff;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    input,
+    select,
+    button {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    input,
+    select {
+        background-color: rgba(255, 255, 255, 0.8);
+        color: #000;
+    }
+
+    select:invalid {
+        color: #888;
+    }
+
+    button {
+        background-color: #007bff;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    button:disabled {
+        background: #ccc;
+        box-shadow: none;
+        color: #666;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .bt {
+        position: relative;
+        /* background-color: #2E7D32; */
+    }
+
+    .spinner {
+        display: none;
+        position: absolute;
+        top: 12px;
+        left: 135px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .spinner div {
+        width: 6px;
+        height: 6px;
+        background: #0056b3;
+        border-radius: 50%;
+        position: absolute;
+        animation: spinner-fade 1.2s linear infinite;
+    }
+
+    .spinner div:nth-child(1) {
+        top: 2px;
+        left: 12px;
+        animation-delay: 0s;
+    }
+
+    .spinner div:nth-child(2) {
+        top: 6px;
+        left: 20px;
+        animation-delay: 0.15s;
+    }
+
+    .spinner div:nth-child(3) {
+        top: 14px;
+        left: 24px;
+        animation-delay: 0.3s;
+    }
+
+    .spinner div:nth-child(4) {
+        top: 22px;
+        left: 20px;
+        animation-delay: 0.45s;
+    }
+
+    .spinner div:nth-child(5) {
+        top: 26px;
+        left: 12px;
+        animation-delay: 0.6s;
+    }
+
+    .spinner div:nth-child(6) {
+        top: 22px;
+        left: 4px;
+        animation-delay: 0.75s;
+    }
+
+    .spinner div:nth-child(7) {
+        top: 14px;
+        left: 0px;
+        animation-delay: 0.9s;
+    }
+
+    .spinner div:nth-child(8) {
+        top: 6px;
+        left: 4px;
+        animation-delay: 1.05s;
+    }
+
+
+
+    #account a {
+         color: #91cfff;
+        padding-left: 20px;
+    }
+
+
+    .menu-toggle {
+        display: none;
+        font-size: 28px;
+        color: #fff;
+        cursor: pointer;
+    }
+
+
+    @keyframes spinner-fade {
+
+        0%,
+        39%,
+        100% {
+            opacity: 0.3;
+        }
+
+        40% {
+            opacity: 1;
+        }
+    }
+
+
+
+
+
+
+    @media (max-width: 768px) {
+        .menu-toggle {
+            display: block;
+        }
+
+        .nav-links {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            background-color: #061c2b;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .nav-links.show {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin: 10px 0;
+        }
+
+        .nav-left {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .brand-name {
+            font-size: 1.2rem;
+        }
+
+        .brand-tagline {
+            font-size: 0.85rem;
+        }
+
+        .menu-toggle {
+            margin-left: auto;
+        }
+    }
+
+
+    @media (max-width: 480px) {
+        .form-container {
+            margin-top: 30px;
+        }
+
+        main::before {
+            height: 161%;
+        }
+    }
+</style>
+
+<body>
+    <main>
+        <nav>
+            <div class="nav-left">
+                <div class="brand-name">Roto <span class="luxury-word">Luxury</span> and Homes</div>
+                <p class="brand-tagline">Your dream. Our listing.</p>
+            </div>
+
+            <div class="menu-toggle" id="menuToggle">&#9776;</div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="">Sell</a></li>
+                <li><a href="">Buy</a></li>
+                <li><a href="">Admin</a></li>
+            </ul>
+        </nav>
+        <div class="video-content">
+            <video autoplay muted loop playsinline
+                src="https://cdn.pixabay.com/video/2023/04/22/160033-820167238_large.mp4"></video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="form-container">
+            <h2>Login As An Admin</h2>
+            <div>
+                <input type="email" placeholder="Email Address" id="email">
+                <input type="password" placeholder="Password" id="password">
+
+                <!-- <select required id="roles">
+                    <option value="" disabled selected>Sign in as...</option>
+                    <option value="admin">Admin</option>
+                    <option value="buyer">Buyer</option>
+                    <option value="seller">Seller</option>
+                </select> -->
+
+                <div class="bt">
+                    <button onclick="loginAdmin(event)">Log In</button>
+                    <div class="spinner">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+                <p id="account">Don't have an account?<a href="signup.html">Register</a></p>
+            </div>
+        </div>
+    </main>
+
+
+</body>
+
+</html>
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBZ9YvJmU11xYwZebHg5k5Hg2nK3qB62WI",
+        authDomain: "real-estate-ec94d.firebaseapp.com",
+        projectId: "real-estate-ec94d",
+        storageBucket: "real-estate-ec94d.appspot.com",
+        messagingSenderId: "279006164727",
+        appId: "1:279006164727:web:fd0b28e7deaf5c85f845f2"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    let spinner = document.querySelector('.spinner')
+
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('show');
+    });
+
+    function loginAdmin(ev) {
+
+        let password = document.getElementById('password').value
+        let button = ev.target
+
+        button.disabled = true
+        spinner.style.display = 'block'
+
+        const adminEmail = "ugonnaaninwodo@gmail.com";
+
+        const email = document.getElementById('email').value.trim();
+
+        firebase.auth().signInWithEmailAndPassword(email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+
+                if (user.email === adminEmail) {
+                    setTimeout(() => {
+                        alert('✅ Logged in as admin successfully');
+                        window.location.href = 'admin-page.html';
+                        button.disabled = false
+                        spinner.style.display = 'none'
+                    }, 400);
+                } else {
+                    setTimeout(() => {
+                        alert('❌ Not admin — access denied')
+                        button.disabled = false
+                        spinner.style.display = 'none'
+                    }, 500);
+                    firebase.auth().signOut();
+                }
+            })
+            .catch((error) => {
+                console.error(error);
+                setTimeout(() => {
+                    alert('❌ Login failed')
+                    button.disabled = false
+                    spinner.style.display = 'none'
+                }, 500);
+            });
+    }
+
+</script>

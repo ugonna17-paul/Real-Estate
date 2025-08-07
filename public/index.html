@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roto Luxury and Homes</title>
+    <script src="https://kit.fontawesome.com/17a4dc049a.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo"><img src="ChatGPT_Image_Aug_2__2025__07_30_25_PM-removebg-preview.png" alt=""></div>
+        <div id="toggle-btn" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Properties</a></li>
+                <li><a href="login-page.html">Find an Agent</a></li>
+            </ul>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-primary">Contact Us</button>
+            <button onclick="signIn()" class="btn-secondary">Sign In</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <small>● Where Dreams Meet Doors</small>
+            <h1>Find Your Next Home With Confidence</h1>
+            <p>Your trusted partner in buying, selling, and renting real estate.</p>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Enter an address, neighborhood, city, or ZIP code" />
+                <button>Search</button>
+            </div>
+        </div>
+        <img src="images/large-home-389271_1280.jpg" alt="">
+    </section>
+
+    <section class="section-one">
+        <h2>Popular Homes</h2>
+        <p>High quality homes for sale, premium properties seeking buyers, and exclusive rental options. All carefully
+            curated for you</p>
+
+        <div class="filter-buttons">
+            <button>Buy a Home</button>
+            <button>Sell a Home</button>
+            <button>Rent a Home</button>
+        </div>
+
+        <div class="property-grid">
+            <div class="property-card">
+                <img src="images/istockphoto-2217153811-2048x2048.jpg" alt="">
+                <h3>Ground Haven</h3>
+                <p>3-bed, 2.5-bath townhouse in a gated community.</p>
+                <p class="price">Price: $155,000</p>
+                <button>View Property Details</button>
+            </div>
+
+            <div class="property-card">
+                <img src="images/istockphoto-2-2163132165-1024x1024.jpg" alt="">
+                <h3>City Nest</h3>
+                <p>Luxury apartment with premium finishes & views.</p>
+                <p class="price">Price: $255,000</p>
+                <button>View Property Details</button>
+            </div>
+
+            <div class="property-card">
+                <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914" alt="Luxury Hideaway" />
+                <h3>Luxury Hideaway</h3>
+                <p>Grand villa with refined design in serene surroundings.</p>
+                <p class="price">Price: $325,000</p>
+                <button>View Property Details</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-two">
+        <div class="Insights-icon">
+            <div class="Insights-uncover">
+                <h2 class="Insights">Insights and Innovations</h2>
+                <h2 class="uncover">Uncover the latest</h2>
+            </div>
+            <div class="btn-icons">
+                <button onclick="prev()" class="icon-left"><i class="fa-solid fa-arrow-left"></i></button>
+                <button onclick="next()" class="icon-right"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+        <div class="innovation-container"></div>
+    </section>
+    <section class="property-partners">
+        <div class="container">
+            <h2 class="section-title">Your Property Partners</h2>
+            <div class="partners-content">
+                <div class="partners-text">
+                    <div class="company-logo">
+                        <div class="logo"><img src="ChatGPT_Image_Aug_2__2025__07_30_25_PM-removebg-preview.png" alt="">
+                        </div>
+                        AT Roto Homes and Luxury
+                    </div>
+                    <p class="partners-description">
+                        We've been helping our clients achieve their property goals,
+                        whether they're looking to find a home, an investment, or a space
+                        to establish their growing business. Whether you're buying, renting, or
+                        investing in real estate, look no further! We're here to ensure
+                        your real estate dreams come true!
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn-primary">Contact Us</a>
+                        <a href="#" class="btn-secondary">Read more</a>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">40+</div>
+                            <div class="stat-label">Properties</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">12+</div>
+                            <div class="stat-label">Awards</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24+</div>
+                            <div class="stat-label">Clients</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="partners-image">
+                    <img src="images/photo-1557425529-b1ae9c141e7d.avif" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon verified">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 12l2 2 4-4"></path>
+                            <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                            <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
+                            <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path>
+                            <path d="M12 21c0-1 1-3 3-3s3 2 3 3-1 3-3 3-3-2-3-3"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Trusted Listings</h3>
+                    <p class="feature-description">
+                        Every property is screened and verified to ensure you're investing only the best, most
+                        legitimate options.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon lightning">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff9800" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"></polygon>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Fast Findings</h3>
+                    <p class="feature-description">
+                        Your property's managed of fulfilled offers quickly so delays. Or refunds will be waiting for
+                        you.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon support">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2196f3" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 9V5a3 3 0 0 0-6 0v4"></path>
+                            <rect x="2" y="9" width="20" height="12" rx="2" ry="2"></rect>
+                            <circle cx="12" cy="15" r="1"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Expert Support</h3>
+                    <p class="feature-description">
+                        Our team of real estate professionals is ready to assist you every step of the way.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2>Frequently Asked Questions (FAQ)</h2>
+        <p class="faq-description">
+            Find answers to common questions about buying, renting, selling, and using Estateln.<br>
+            From viewings to payments, we’re here to guide you every step of the way.
+        </p>
+
+        <div class="all-faq">
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What’s included in the rent price?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">Typically, rent covers the basic unit, maintenance, and some utilities.
+                        Always confirm with the landlord.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do I schedule a viewing?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        You can schedule a viewing directly from the property listing by clicking the “Book a Visit”
+                        button
+                        and selecting your preferred time. We help you buy, sell, and rent residential and commercial
+                        properties.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do I list my property for sale?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        You can list your property by signing into your account, going to the “My Listings” section,
+                        and
+                        clicking “Add New Property.” Fill in the required details and submit.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I list a property without being an agent?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, private homeowners can list their property, but we recommend verifying ownership and
+                        ensuring all documentation is ready.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Are commercial properties listed too?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">Yes. We offer both residential and commercial spaces, including shops,
+                        offices, and warehouses.</div>
+                </div>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you offer mortgage assistance?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, we partner with reputable banks and brokers to help you access the best mortgage rates
+                        and
+                        flexible repayment plans.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I rent a home before visiting in person?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely. We offer virtual tours and video walk-throughs so you can explore properties
+                        remotely before committing.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How long does it take to finalize a property sale?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        On average, sales close within 30 to 45 days, depending on inspections, financing, and legal
+                        documentation.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Are your agents certified professionals?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, all our agents are licensed and undergo continuous training to stay updated on market
+                        trends and legal regulations.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What happens if I change my mind after making an offer?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        If the seller hasn't accepted your offer yet, you can withdraw it. After acceptance,
+                        cancellation depends on the contract terms.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section class="newsletter-section">
+        <div class="newsletter-content">
+            <h2>Be the first to know<br>buy, sell and rent smarter</h2>
+            <p>Subscribe to our newsletter for regular updates so that you can know more about us</p>
+            <form class="email-form">
+                <input type="email" class="email-input" placeholder="Enter your email">
+                <button type="submit" class="subscribe-btn">Subscribe</button>
+            </form>
+        </div>
+        <div class="hero-image">
+            <img src="images/istockphoto-2199422041-612x612 (1).webp" alt="">
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">Roto Homes and Luxury</div>
+                <p>Roto Homes and Luxury Real Estate delivers personalized service and market expertise to help families
+                    and investors
+                    find ideal properties since 2010.</p>
+                <div class="social-icons">
+                    <a href="" class="social-icon" target="_blank" aria-label="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M22.46 6.003c-.77.342-1.6.572-2.47.676a4.27 4.27 0 001.88-2.356 8.56 8.56 0 01-2.71 1.034 4.25 4.25 0 00-7.29 3.874 12.05 12.05 0 01-8.75-4.44 4.25 4.25 0 001.32 5.67 4.2 4.2 0 01-1.92-.53v.05a4.26 4.26 0 003.41 4.17 4.3 4.3 0 01-1.92.07 4.26 4.26 0 003.98 2.96A8.54 8.54 0 012 19.54a12.07 12.07 0 006.29 1.84c7.55 0 11.68-6.26 11.68-11.68 0-.18-.01-.36-.02-.54A8.35 8.35 0 0024 5.5a8.6 8.6 0 01-2.54.703z" />
+                        </svg>
+                    </a>
+
+                    <a href="" class="social-icon" target="_blank" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M19.615 3.184A3.53 3.53 0 0 0 17.25 2H6.75a3.53 3.53 0 0 0-2.366.942A3.598 3.598 0 0 0 3.342 5.25c-.166.954-.249 2.198-.249 3.75v6c0 1.552.083 2.796.249 3.75.15.947.574 1.748 1.042 2.308.468.56 1.046.942 1.367 1.126.585.327 1.23.492 1.82.496h10.5a3.53 3.53 0 0 0 2.365-.942 3.598 3.598 0 0 0 1.043-2.308c.166-.954.249-2.198.249-3.75v-6c0-1.552-.083-2.796-.249-3.75a3.6 3.6 0 0 0-1.043-2.308zM9.75 15.75V8.25L16.5 12l-6.75 3.75z" />
+                        </svg>
+                    </a>
+
+                    <a href="https://instagram.com/yourprofile" class="social-icon" target="_blank"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm10.5 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 7a5 5 0 1 0 .001 10.001A5 5 0 0 0 12 7zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" />
+                        </svg>
+                    </a>
+
+                    <a href="" class="social-icon" target="_blank" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M20.447 20.452H17.24v-5.356c0-1.276-.022-2.92-1.778-2.92-1.78 0-2.053 1.388-2.053 2.822v5.454h-3.208V9h3.08v1.561h.045c.43-.814 1.483-1.67 3.054-1.67 3.264 0 3.867 2.15 3.867 4.943v6.618zM5.337 7.433a1.86 1.86 0 1 1 0-3.72 1.86 1.86 0 0 1 0 3.72zM6.837 20.452H3.837V9h3v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.228.792 24 1.771 24h20.451C23.2 24 24 23.228 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+                        </svg>
+                    </a>
+
+                    <a href="" class="social-icon" target="_blank" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M22.675 0H1.325C.593 0 0 .594 0 1.326V22.67c0 .73.593 1.324 1.325 1.324h11.483V14.708h-3.13v-3.62h3.13V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.1 2.794.143v3.24l-1.917.001c-1.504 0-1.796.715-1.796 1.763v2.312h3.587l-.467 3.62h-3.12V24h6.116c.73 0 1.324-.593 1.324-1.324V1.325C24 .593 23.405 0 22.675 0z" />
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>Get In Touch</h3>
+                <div class="contact-info">
+                    <div class="info-row">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <p>27 Unity Crescent, Jabi District, Abuja, FCT Nigeria.</p>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <p>+234 7072 3269 34<br>+234 9168 7368 60</p>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <p>rotoHomesandluxuryenterprise.ng<br>info.rotohomesandluxuryenterprise.ng</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Featured Properties</a></li>
+                    <li><a href="#">About Roto Homes and Luxury</a></li>
+                    <li><a href="#">Find Agent</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Resource</h3>
+                <ul>
+                    <li><a href="#">Transparent Process</a></li>
+                    <li><a href="#">Clients Success Stories</a></li>
+                    <li><a href="#">Personalized Services</a></li>
+                    <li><a href="#">Community Involvement</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <div class="copyright">
+                    Copyright ©2025 Roto Homes and Luxury. All rights reserved
+                </div>
+                <div class="footer-links">
+                    <a href="#">Terms of service</a>
+                    <a href="#">Privacy policy</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
+<script>
+    const toggleBtn = document.getElementById("toggle-btn");
+    const navLinks = document.querySelector(".nav-links");
+
+    toggleBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        toggleBtn.classList.toggle("open");
+    });
+
+    let innovationArr = [
+        {
+            image: "images/premium_photo-1686167993442-ee5eaab0394f.avif",
+            span: "Real estate news",
+            thing: "5 Things To Know Before Buying,",
+            things: "Best Areas To Invest In 2025",
+            by: "by",
+            strong: "Ugonna Aninwodo",
+            button: "Read More"
+        },
+        {
+            image: "images/photo-1502005097973-6a7082348e28.avif",
+            span: "Interviews",
+            thing: "Carlifonia essentials with",
+            things: "Jillian Rocky",
+            by: "by",
+            strong: "Diana Aina",
+            button: "Read More"
+        },
+        {
+            image: "images/istockphoto-2199422041-612x612.webp",
+            span: "Community",
+            thing: "We Own A JB House,A Punggol,",
+            things: "Duplex & Estates",
+            by: "by",
+            strong: "Faith Blessing",
+            button: "Read More"
+        },
+        {
+            image: "images/istockphoto-2199422041-612x612.webp",
+            span: "Community",
+            thing: "We Own A JB House,A Punggol,",
+            things: "Duplex & Estates",
+            by: "by",
+            strong: "Ruby Gold",
+            button: "Read More"
+        },
+        {
+            image: "images/istockphoto-2199422041-612x612.webp",
+            span: "Community",
+            thing: "We Own A JB House,A Punggol,",
+            things: "Duplex & Estates",
+            by: "by",
+            strong: "Kelvin Agbo",
+            button: "Read More"
+        },
+        {
+            image: "images/istockphoto-2199422041-612x612.webp",
+            span: "Community",
+            thing: "We Own A JB House,A Punggol,",
+            things: "Duplex & Estates",
+            by: "by",
+            strong: "Daniel Gift",
+            button: "Read More"
+        }
+    ]
+
+    let container = document.querySelector('.innovation-container')
+
+    innovationArr.forEach((card) => {
+        container.innerHTML += ` <div class="innovation-cards">
+            <img src="${card.image}" alt="">
+                <span>${card.span}</span>
+                <p class="things">${card.thing}</p>
+                <p class="things">${card.things}</p>
+                <div class="innovation-details">
+                    <div class="innovation-info">
+                        <p class="by">${card.by}</p>
+                        <strong>${card.strong}</strong>
+                    </div>
+                    <button>${card.button}</button>
+                </div>
+        </div>
+        `
+    });
+
+    let scrollIndex = 0;
+    const cardsPerView = 3;
+    const cardWidthWithGap = 380;
+
+    function next() {
+        const maxScrollLeft = container.scrollWidth - container.clientWidth;
+        scrollIndex++;
+        let scrollX = scrollIndex * (cardWidthWithGap * cardsPerView);
+
+        if (scrollX > maxScrollLeft) {
+            scrollIndex--;
+            return;
+        }
+
+        container.scrollTo({ left: scrollX, behavior: 'smooth' });
+    }
+
+    function prev() {
+        scrollIndex--;
+        if (scrollIndex < 0) scrollIndex = 0;
+
+        let scrollX = scrollIndex * (cardWidthWithGap * cardsPerView);
+        container.scrollTo({ left: scrollX, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll(".faq-item").forEach((faq, index, allFaqs) => {
+        faq.querySelector(".faq-question").addEventListener("click", () => {
+            allFaqs.forEach((f, i) => {
+                if (i !== index) {
+                    f.classList.remove("active");
+                    f.querySelector(".faq-icon").textContent = "+";
+                }
+            });
+
+            const isActive = faq.classList.toggle("active");
+            faq.querySelector(".faq-icon").textContent = isActive ? "−" : "+";
+        });
+    });
+
+
+    function signIn() {
+        window.location.href = "signup.html"
+    }
+
+
+</script>

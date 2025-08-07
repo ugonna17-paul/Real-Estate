@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <title>Reset Password</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            height: 100vh;
+            background: #001f3f;
+            color: #fff;
+            margin: 0;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: #061c2b;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 60
+        }
+
+        .nav-left {
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .brand-name .luxury-word {
+            color: #bfa14b;
+        }
+
+        .brand-tagline {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .nav-links li a {
+            position: relative;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 1rem;
+            padding-bottom: 3px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: 0%;
+            background-color: #bfa14b;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: #bfa14b;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .reset-container {
+            margin: 2rem auto;
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #000;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .menu-icon {
+            display: none;
+        }
+
+        .menu-icon svg {
+            cursor: pointer;
+        }
+
+
+        .nav-links.show {
+            opacity: 1;
+            display: flex;
+            pointer-events: all;
+            transform: translateX(0);
+        }
+
+        .bt {
+            position: relative;
+            /* background-color: #2E7D32; */
+        }
+
+        .spinner {
+            display: none;
+            position: absolute;
+            top: 13px;
+            left: 140px;
+            width: 30px;
+            height: 30px;
+        }
+
+        .spinner div {
+            width: 6px;
+            height: 6px;
+            background: #0056b3;
+            border-radius: 50%;
+            position: absolute;
+            animation: spinner-fade 1.2s linear infinite;
+        }
+
+        .spinner div:nth-child(1) {
+            top: 2px;
+            left: 12px;
+            animation-delay: 0s;
+        }
+
+        .spinner div:nth-child(2) {
+            top: 6px;
+            left: 20px;
+            animation-delay: 0.15s;
+        }
+
+        .spinner div:nth-child(3) {
+            top: 14px;
+            left: 24px;
+            animation-delay: 0.3s;
+        }
+
+        .spinner div:nth-child(4) {
+            top: 22px;
+            left: 20px;
+            animation-delay: 0.45s;
+        }
+
+        .spinner div:nth-child(5) {
+            top: 26px;
+            left: 12px;
+            animation-delay: 0.6s;
+        }
+
+        .spinner div:nth-child(6) {
+            top: 22px;
+            left: 4px;
+            animation-delay: 0.75s;
+        }
+
+        .spinner div:nth-child(7) {
+            top: 14px;
+            left: 0px;
+            animation-delay: 0.9s;
+        }
+
+        .spinner div:nth-child(8) {
+            top: 6px;
+            left: 4px;
+            animation-delay: 1.05s;
+        }
+
+
+
+        @keyframes spinner-fade {
+
+            0%,
+            39%,
+            100% {
+                opacity: 0.3;
+            }
+
+            40% {
+                opacity: 1;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        @media (max-width: 900px) {
+            /* header {
+        flex-direction: column;
+        gap: 20px;
+    } */
+
+            .main-nav {
+                margin: 0;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .head-right {
+                justify-content: center;
+            }
+
+
+        }
+
+        @media (max-width: 1024px) {
+            .footer-social {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .back-to-top {
+                display: none;
+            }
+
+            .circle-icon {
+                display: block;
+            }
+
+            .brand-name {
+                font-size: 1.2rem;
+            }
+
+            nav {
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 92px;
+                width: 100%;
+                left: 0;
+                height: fit-content;
+                background-color: #021420;
+                display: flex;
+                flex-direction: column;
+                padding: 30px;
+                transform: translateY(-10%);
+                transition: transform 0.5s ease, opacity 0.5s ease;
+                opacity: 0;
+                display: none;
+
+            }
+
+            header {
+                width: 100%;
+                height: 40px;
+                padding: 25px 0;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .head-right {
+                display: flex;
+                gap: 0;
+            }
+
+            .head-right a {
+                font-size: 15px;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .menu-icon-two {
+                display: block;
+            }
+
+            header {
+                position: sticky;
+                top: 92px;
+            }
+
+            .main-nav {
+                position: absolute;
+                top: 50px;
+                left: 0;
+                width: 100%;
+                background-color: #a9b8c0;
+                transform: translateX(-10%);
+                transition: transform 0.5s ease, opacity 0.5s ease;
+                /* z-index: 99; */
+                opacity: 0;
+                display: none;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                padding: 20px;
+                gap: 10px;
+            }
+
+            .dropdown-menu {
+                position: static;
+                display: none;
+                background-color: #f0f0f0;
+                box-shadow: none;
+                border: 1px solid #ccc;
+                margin-top: 10px;
+            }
+
+            .dropdown.open .dropdown-menu {
+                display: flex;
+            }
+
+            .nav-menu a {
+                font-size: 1.1rem;
+                padding: 10px;
+            }
+
+            .dropdown-menu a {
+                padding-left: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-left">
+            <div class="brand-name">Roto <span class="luxury-word">Luxury</span> and Homes</div>
+            <p class="brand-tagline">Your dream. Our listing.</p>
+        </div>
+        <div class="menu-icon" onclick="toggleMenu()">
+            <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#bfa14b">
+                <path d="M120-240v-60h720v60H120Zm0-210v-60h720v60H120Zm0-210v-60h720v60H120Z" />
+            </svg>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="">Home</a></li>
+            <li><a href="login-page.html">Sell</a></li>
+            <li><a href="login-page.html">Buy</a></li>
+            <li><a href="admin-login.html">Admin</a></li>
+        </ul>
+    </nav>
+    <div class="reset-container">
+        <h2>Reset Your Password</h2>
+        <input type="email" id="resetEmail" placeholder="Enter your email" />
+        <div class="bt">
+            <button id="resetBtn" onclick="resetPassword()">Send Reset Link</button>
+            <div class="spinner" id="resetSpinner">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+        <p class="message" id="resetMessage"></p>
+
+        <p class="message" id="resetMessage"></p>
+    </div>
+
+
+</body>
+
+</html>
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBZ9YvJmU11xYwZebHg5k5Hg2nK3qB62WI",
+        authDomain: "real-estate-ec94d.firebaseapp.com",
+        projectId: "real-estate-ec94d",
+        storageBucket: "real-estate-ec94d.appspot.com",
+        messagingSenderId: "279006164727",
+        appId: "1:279006164727:web:fd0b28e7deaf5c85f845f2"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    function resetPassword() {
+        const email = document.getElementById("resetEmail").value;
+        const message = document.getElementById("resetMessage");
+        const button = document.getElementById("resetBtn");
+        const spinner = document.getElementById("resetSpinner");
+
+        message.textContent = "";
+
+        if (!email) {
+            message.textContent = "Please enter your email.";
+            message.style.color = "orange";
+            return;
+        }
+
+        // Show spinner and disable button
+        spinner.style.display = "block";
+        button.disabled = true;
+        button.style.backgroundColor = "#ccc";
+        button.style.color = "#666";
+        button.textContent = "Sending...";
+
+        auth
+            .sendPasswordResetEmail(email)
+            .then(() => {
+                message.textContent = "Reset link sent! Check your inbox.";
+                message.style.color = "lightgreen";
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 3000);
+            })
+            .catch((error) => {
+                message.textContent = error.message;
+                message.style.color = "red";
+            })
+            .finally(() => {
+                // Hide spinner and re-enable button after delay
+                setTimeout(() => {
+                    spinner.style.display = "none";
+                    button.disabled = false;
+                    button.textContent = "Send Reset Link";
+                    button.style.backgroundColor = "#007bff";
+                    button.style.color = "#fff";
+                }, 2000);
+            });
+    }
+
+    function toggleMenu() {
+        let navLinks = document.querySelector('.nav-links')
+        const menuIcon = document.querySelector('.menu-icon');
+
+        navLinks.classList.toggle('show');
+
+        if (navLinks.classList.contains('show')) {
+            // Change to Close (X) Icon
+            menuIcon.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#bfa14b">
+                <path d="M249-207 207-249l231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/>
+            </svg>`;
+        } else {
+            // Change back to Hamburger Icon
+            menuIcon.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#bfa14b">
+                <path d="M120-240v-60h720v60H120Zm0-210v-60h720v60H120Zm0-210v-60h720v60H120Z" />
+            </svg>`;
+        }
+    }
+
+</script>

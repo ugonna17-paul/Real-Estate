@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="buyer.css">
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+
+    <title>BUY-PAGE</title>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo"><img src="ChatGPT_Image_Aug_2__2025__07_30_25_PM-removebg-preview.png" alt=""></div>
+        <div class="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Properties</a></li>
+                <li><a href="#">Find an Agent</a></li>
+            </ul>
+        </div>
+        <div class="top-controls">
+            <input type="text" id="searchInput" placeholder="Search listings..." oninput="filterListings()" />
+            <button class="toggle-sidebar" onclick="toggleSidebar()"> <i class="fas fa-tachometer-alt"></i></button>
+        </div>
+    </nav>
+    <button class="nav-toggle" onclick="togglenavLinks(event)"> <i class="fas fa-bars"></i></button>
+    <div class="nav2-links">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Properties</a></li>
+            <li><a href="#">Find an Agent</a></li>
+        </ul>
+    </div>
+
+    <div class="dashboard-container">
+        <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+        <aside class="sidebar" id="sidebar">
+            <button class="close-sidebar" onclick="toggleSidebar()">&times;</button>
+            <div class="icons-txt">
+                <div class="user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-txt">
+                    <h2>User Dashboard</h2>
+                </div>
+            </div>
+            <div class="profile">
+                <div class="profile-icon">
+                    <i class="fas fa-id-badge"></i>
+                </div>
+                <div class="profile-txt">
+                    <p>My Account</p>
+                </div>
+            </div>
+            <div class="booked">
+                <div class="booked-icon">
+                    <i class="fas fa-bookmark"></i>
+                </div>
+                <div class="booked-txt">
+                    <p>Booked Apartment</p>
+
+                </div>
+            </div>
+            <div class="avail-apart">
+                <div class="booked-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="avail-txt">
+                    <p>Available Apartment</p>
+                </div>
+            </div>
+
+            <div class="booked" onclick="logOut()">
+                <div class="booked-icon">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </div>
+                <div class="booked-txt">
+                    <p>Log Out</p>
+                </div>
+            </div>
+        </aside>
+
+        <div class="section-two">
+            <div class="profile-part">
+                <h3>Account</h3>
+                <div class="acc-flex">
+                    <div class="account">
+                        <div class="acc-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="acc-info">
+                            <p>Name: <span id="name"></span></p>
+                            <p>Email: <span id="emailUser"></span></p>
+                            <p>Status: <span>Active</span></p>
+                            <p>Member Since: <span id="memberSince"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="bookings">
+                        <div class="bookings-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="bookings-info">
+                            <p>Total Bookings: <span id="totalBookings">0</span></p>
+                            <p>Active Bookings: <span id="activeBookings">0</span></p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookings Message -->
+        <div class="section-three">
+            <div class="apart">
+                <div class="booked-icon">
+                    <i class="fas fa-bookmark"></i>
+                </div>
+                <h3>Booked Apartment</h3>
+            </div>
+            <div class="the-bookings">
+                <div class="the-bookings-icon">
+                    <i class="fas fa-bookmark"></i>
+                </div>
+                <div class="bokks-history">
+                    <h2>No Bookings Yet</h2>
+                    <p>You haven't booked any apartments yet. Check out our available apartments to make a
+                        booking.</p>
+                </div>
+            </div>
+        </div>
+        <div class="section-four">
+            <div id="propertyList" class="property-list"></div>
+        </div>
+    </div>
+    <footer class="footer-section">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">Roto Homes and Luxury</div>
+                <p>Roto Homes and Luxury Real Estate delivers personalized service and market expertise to help families
+                    and investors
+                    find ideal properties since 2010.</p>
+                <div class="social-icons">
+                    <a href="" class="social-icon" target="_blank" aria-label="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M22.46 6.003c-.77.342-1.6.572-2.47.676a4.27 4.27 0 001.88-2.356 8.56 8.56 0 01-2.71 1.034 4.25 4.25 0 00-7.29 3.874 12.05 12.05 0 01-8.75-4.44 4.25 4.25 0 001.32 5.67 4.2 4.2 0 01-1.92-.53v.05a4.26 4.26 0 003.41 4.17 4.3 4.3 0 01-1.92.07 4.26 4.26 0 003.98 2.96A8.54 8.54 0 012 19.54a12.07 12.07 0 006.29 1.84c7.55 0 11.68-6.26 11.68-11.68 0-.18-.01-.36-.02-.54A8.35 8.35 0 0024 5.5a8.6 8.6 0 01-2.54.703z" />
+                        </svg>
+                    </a>
+
+                    <a href="" class="social-icon" target="_blank" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M19.615 3.184A3.53 3.53 0 0 0 17.25 2H6.75a3.53 3.53 0 0 0-2.366.942A3.598 3.598 0 0 0 3.342 5.25c-.166.954-.249 2.198-.249 3.75v6c0 1.552.083 2.796.249 3.75.15.947.574 1.748 1.042 2.308.468.56 1.046.942 1.367 1.126.585.327 1.23.492 1.82.496h10.5a3.53 3.53 0 0 0 2.365-.942 3.598 3.598 0 0 0 1.043-2.308c.166-.954.249-2.198.249-3.75v-6c0-1.552-.083-2.796-.249-3.75a3.6 3.6 0 0 0-1.043-2.308zM9.75 15.75V8.25L16.5 12l-6.75 3.75z" />
+                        </svg>
+                    </a>
+
+                    <a href="https://instagram.com/yourprofile" class="social-icon" target="_blank"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm10.5 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 7a5 5 0 1 0 .001 10.001A5 5 0 0 0 12 7zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" />
+                        </svg>
+                    </a>
+
+                    <a href="" class="social-icon" target="_blank" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M20.447 20.452H17.24v-5.356c0-1.276-.022-2.92-1.778-2.92-1.78 0-2.053 1.388-2.053 2.822v5.454h-3.208V9h3.08v1.561h.045c.43-.814 1.483-1.67 3.054-1.67 3.264 0 3.867 2.15 3.867 4.943v6.618zM5.337 7.433a1.86 1.86 0 1 1 0-3.72 1.86 1.86 0 0 1 0 3.72zM6.837 20.452H3.837V9h3v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.228.792 24 1.771 24h20.451C23.2 24 24 23.228 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+                        </svg>
+                    </a>
+
+                    <a href="" class="social-icon" target="_blank" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M22.675 0H1.325C.593 0 0 .594 0 1.326V22.67c0 .73.593 1.324 1.325 1.324h11.483V14.708h-3.13v-3.62h3.13V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.1 2.794.143v3.24l-1.917.001c-1.504 0-1.796.715-1.796 1.763v2.312h3.587l-.467 3.62h-3.12V24h6.116c.73 0 1.324-.593 1.324-1.324V1.325C24 .593 23.405 0 22.675 0z" />
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>Get In Touch</h3>
+                <div class="contact-info">
+                    <div class="info-row">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <p>27 Unity Crescent, Jabi District, Abuja, FCT Nigeria.</p>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <p>+234 7072 3269 34<br>+234 9168 7368 60</p>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <p>rotoHomesandluxuryenterprise.ng<br>info.rotohomesandluxuryenterprise.ng</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Featured Properties</a></li>
+                    <li><a href="#">About Roto Homes and Luxury</a></li>
+                    <li><a href="#">Find Agent</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Resource</h3>
+                <ul>
+                    <li><a href="#">Transparent Process</a></li>
+                    <li><a href="#">Clients Success Stories</a></li>
+                    <li><a href="#">Personalized Services</a></li>
+                    <li><a href="#">Community Involvement</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <div class="copyright">
+                    Copyright ©2025 Roto Homes and Luxury. All rights reserved
+                </div>
+                <div class="footer-links">
+                    <a href="#">Terms of service</a>
+                    <a href="#">Privacy policy</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="propertyModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000; justify-content:center; align-items:center; padding:20px; box-sizing:border-box;">
+
+        <div
+            style="background:white; padding:20px; border-radius:15px; width:100%; max-width:480px; position:relative; box-shadow:0 8px 20px rgba(0,0,0,0.2);">
+
+            <!-- Close Icon -->
+            <span onclick="closeModal()"
+                style="position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer; color:#333;">
+                <i class="fa-solid fa-xmark" style="transition:0.3s ease;"></i>
+            </span>
+
+            <!-- Property Image -->
+            <img id="modalImage" src=""
+                style="width:100%; max-height:300px; object-fit:cover; border-radius:10px; margin-bottom:15px;" />
+
+            <!-- Property Details -->
+            <h2 id="modalTitle" style="margin-bottom:8px; font-size:22px; color:#222;"></h2>
+            <p id="modalLocation" style="margin-bottom:4px; color:#555;"></p>
+            <p id="modalPrice" style="margin-bottom:8px; color:#444; font-weight:bold;"></p>
+
+            <ul id="modalFeatures" style="padding-left:20px; margin-bottom:15px; color:#666;"></ul>
+
+            <!-- Action Buttons -->
+            <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <button id="bookBtn" onclick="bookNow(this)"
+                    style="flex:1; background:#28a745; color:white; padding:10px; border:none; border-radius:6px; font-weight:600; cursor:pointer;">
+                    <i class="fa-solid fa-calendar-check"></i> Book
+                </button>
+                <button id="buyBtn" onclick="payWithPaystack()"
+                    style="flex:1; background:#007bff; color:white; padding:10px; border:none; border-radius:6px; font-weight:600; cursor:pointer;">
+                    <i class="fa-solid fa-hand-holding-usd"></i> Buy
+                </button>
+                <button onclick="closeModal()"
+                    style="flex:1; background:#dc3545; color:white; padding:10px; border:none; border-radius:6px; font-weight:600; cursor:pointer;">
+                    <i class="fa-solid fa-xmark-circle"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBZ9YvJmU11xYwZebHg5k5Hg2nK3qB62WI",
+        authDomain: "real-estate-ec94d.firebaseapp.com",
+        projectId: "real-estate-ec94d",
+        storageBucket: "real-estate-ec94d.appspot.com",
+        messagingSenderId: "279006164727",
+        appId: "1:279006164727:web:fd0b28e7deaf5c85f845f2"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    function togglenavLinks(event) {
+        let icon = event.currentTarget.querySelector("i"); // get the <i> inside button
+        let navLinks = document.querySelector(".nav2-links");
+
+        if (icon.classList.contains("fa-bars")) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-times");
+            navLinks.style.display = "block";
+        } else {
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+            navLinks.style.display = "none";
+        }
+    }
+
+
+
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+        sidebar.classList.toggle("active");
+        overlay.classList.toggle("active");
+    }
+
+
+    let spinner = document.querySelector('.spinner')
+
+
+
+    let sectionTwo = document.querySelector('.section-two')
+    let sectionThree = document.querySelector('.section-three')
+    let sectionFour = document.querySelector('.section-four')
+
+    let profile = document.querySelector('.profile')
+    let booked = document.querySelector('.booked')
+    let availApart = document.querySelector('.avail-apart')
+
+    profile.addEventListener('click', () => {
+        sectionTwo.style.display = 'block'
+        sectionThree.style.display = 'none'
+        sectionFour.style.display = 'none'
+    })
+
+    booked.addEventListener('click', () => {
+        sectionTwo.style.display = 'none'
+        sectionFour.style.display = 'none'
+        sectionThree.style.display = 'block'
+    })
+    availApart.addEventListener('click', () => {
+        sectionFour.style.display = 'block'
+        sectionThree.style.display = 'none'
+        sectionTwo.style.display = 'none'
+    })
+
+
+    function filterListings() {
+        const input = document.getElementById("searchInput").value.toLowerCase();
+        const container = document.getElementById("propertyList");
+        container.innerHTML = "";
+
+        const filtered = allListings.filter(listing =>
+            listing.houseName.toLowerCase().includes(input) ||
+            listing.location.toLowerCase().includes(input)
+        );
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<p style="text-align:center; color: #888;">No house found for "<strong>${input}</strong>"</p>`;
+            return;
+        }
+
+        filtered.forEach(listing => {
+            const card = document.createElement("div");
+            card.className = "property-card";
+            card.innerHTML = `
+<img src="${listing.images}" alt="House Image" style="width:100%; border-radius:10px;">
+<h3>${listing.houseName}</h3>
+<p>📍 ${listing.location}</p>
+<p><strong>₦${parseInt(listing.amount).toLocaleString()}</strong></p>
+<button onclick="viewDetails('${listing.id}')">View Details</button>
+`;
+            container.appendChild(card);
+        });
+    }
+
+
+    async function loadBuyerBookings() {
+        const user = firebase.auth().currentUser;
+        if (!user) return;
+
+        const snapshot = await db.collection("listings")
+            .where("buyerId", "==", user.uid)
+            .get();
+
+        const all = snapshot.docs.map(doc => doc.data());
+
+        // Count totals
+        const total = all.length;
+        const active = all.filter(listing => listing.status !== "completed" && listing.status !== "cancelled").length;
+
+        document.getElementById("totalBookings").textContent = total;
+        document.getElementById("activeBookings").textContent = active;
+    }
+
+
+
+
+    let allListings = [];
+    let userBookings = [];
+    let boughtListings = [];
+    let selectedProperty = null;
+    let currentUserEmail = null;
+
+    // Auth State
+    firebase.auth().onAuthStateChanged(async (user) => {
+        if (user) {
+            try {
+                const uid = user.uid;
+
+
+                const formattedDate = new Date(user.metadata.creationTime).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                const memberSinceEl = document.getElementById('memberSince');
+                if (memberSinceEl) memberSinceEl.textContent = formattedDate;
+
+                currentUserEmail = user.email;
+
+                await loadListings();
+                await loadBookings();
+                await loadBuys();
+                await loadBuyerBookings();
+
+                const userDoc = await firebase.firestore().collection('users').doc(uid).get();
+                if (userDoc.exists) {
+                    const { firstname, lastname, email } = userDoc.data();
+
+                    const nameEl = document.getElementById('name');
+                    if (nameEl) nameEl.textContent = `${firstname} ${lastname}`;
+
+                    const emailUserEl = document.getElementById('emailUser');
+                    if (emailUserEl) emailUserEl.textContent = email;
+                }
+            } catch (error) {
+                console.error("Error loading user data:", error);
+            }
+        } else {
+            if (!window.justLoggedOut) {
+                alert('Please log in to view properties');
+                window.location.href = 'login-page.html';
+            }
+        }
+    });
+
+    async function loadListings() {
+        const container = document.getElementById("propertyList");
+        container.innerHTML = "";
+        allListings = [];
+
+        const snapshot = await db.collection("listings").orderBy("createdAt", "desc").get();
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            data.id = doc.id;
+            allListings.push(data);
+        });
+
+        displayListings();
+    }
+
+    async function loadBookings() {
+        const allSnapshot = await db.collection("bookings").get();
+        allBookedListings = allSnapshot.docs.map(doc => doc.data().listingId);
+
+        const userSnapshot = await db.collection("bookings").where("userEmail", "==", currentUserEmail).get();
+        userBookings = userSnapshot.docs.map(doc => doc.data().listingId);
+
+        displayBookingHistory();
+    }
+
+    async function loadBuys() {
+        const snapshot = await db.collection("purchases").get();
+        boughtListings = snapshot.docs.map(doc => doc.data().listingId);
+    }
+
+    function displayListings() {
+        const container = document.getElementById("propertyList");
+        container.innerHTML = "";
+
+        allListings.forEach(listing => {
+            const card = document.createElement("div");
+            card.className = "property-card";
+            card.innerHTML = `
+<img src="${listing.images}" alt="House Image" style="width:100%; border-radius:10px;">
+<h3>${listing.houseName}</h3>
+<p>📍 ${listing.location}</p>
+<p><strong>₦${parseInt(listing.amount).toLocaleString()}</strong></p>
+<button onclick="viewDetails('${listing.id}')">View Details</button>
+`;
+            container.appendChild(card);
+        });
+    }
+
+    function viewDetails(id) {
+        selectedProperty = allListings.find(list => list.id === id);
+        if (!selectedProperty) return;
+
+        document.getElementById("modalImage").src = selectedProperty.images;
+        document.getElementById("modalTitle").innerText = selectedProperty.houseName;
+        document.getElementById("modalLocation").innerText = `📍 ${selectedProperty.location}`;
+        document.getElementById("modalPrice").innerText = `₦${parseInt(selectedProperty.amount).toLocaleString()}`;
+        document.getElementById("modalFeatures").innerHTML = selectedProperty.list.map(f => `<li>${f}</li>`).join("");
+
+        const bookBtn = document.getElementById("bookBtn");
+        const buyBtn = document.getElementById("buyBtn");
+
+        if (boughtListings.includes(selectedProperty.id)) {
+            const user = firebase.auth().currentUser;
+            if (user && selectedProperty.buyerId === user.uid) {
+                bookBtn.disabled = true;
+                bookBtn.innerText = "You Own This";
+            } else {
+                bookBtn.disabled = true;
+                bookBtn.innerText = "Sold";
+            }
+            buyBtn.style.display = "none";
+        } else if (userBookings.includes(selectedProperty.id)) {
+            bookBtn.disabled = true;
+            bookBtn.innerText = "Already Booked";
+            buyBtn.style.display = "inline-block";
+        } else if (allBookedListings.includes(selectedProperty.id)) {
+            bookBtn.disabled = true;
+            bookBtn.innerText = "Booked by Someone";
+            buyBtn.style.display = "none";
+        } else {
+            bookBtn.disabled = false;
+            bookBtn.innerText = "Book";
+            buyBtn.style.display = "inline-block";
+        }
+
+        document.getElementById("propertyModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("propertyModal").style.display = "none";
+        selectedProperty = null;
+    }
+
+    function bookNow(buttonElement) {
+        if (!selectedProperty || !currentUserEmail) return;
+
+        // Change button text to show it's booking
+        buttonElement.innerText = "Booking...";
+        buttonElement.disabled = true; // Optional: prevent multiple clicks
+
+        firebase.auth().onAuthStateChanged((user) => {
+            if (!user) {
+                alert("You must be logged in to book.");
+                buttonElement.innerText = "Book";
+                buttonElement.disabled = false;
+                return;
+            }
+
+            db.collection("bookings").add({
+                listingId: selectedProperty.id,
+                userEmail: currentUserEmail,
+                bookedAt: new Date()
+            }).then(() => {
+                // 🔥 Update status and buyerId in listings collection
+                db.collection("listings").doc(selectedProperty.id).update({
+                    status: "booked",
+                    buyerId: user.uid
+                }).then(() => {
+                    alert("You booked this property successfully!");
+                    buttonElement.innerText = "Booked";
+                    userBookings.push(selectedProperty.id);
+                    closeModal();
+                    loadBookings();
+                    loadBuyerBookings();
+                }).catch((error) => {
+                    console.error("Error updating listing:", error);
+                    buttonElement.innerText = "Book";
+                    buttonElement.disabled = false;
+                });
+            }).catch((error) => {
+                console.error("Error adding booking:", error);
+                buttonElement.innerText = "Book";
+                buttonElement.disabled = false;
+            });
+        });
+    }
+
+    loadBuyerBookings()
+
+
+    function displayBookingHistory() {
+        const container = document.querySelector(".section-three");
+        container.innerHTML = "<h3>Your Booked Apartments:</h3>";
+
+        allListings.forEach(listing => {
+            if (userBookings.includes(listing.id)) {
+                const div = document.createElement("div");
+                div.innerHTML = `
+<p><strong>${listing.houseName}</strong> - ₦${parseInt(listing.amount).toLocaleString()}</p>
+<hr>
+`;
+                container.appendChild(div);
+            }
+        });
+    }
+
+    // Handle Paystack Buy
+    function payWithPaystack() {
+        if (!selectedProperty || !currentUserEmail) return;
+
+        let handler = PaystackPop.setup({
+            key: 'pk_test_29cf172f14de6b0f8ca0e9f5b189e1567df2ac22',
+            email: currentUserEmail,
+            amount: parseInt(selectedProperty.amount) * 100,
+            onClose: () => alert('Transaction was cancelled.'),
+            callback: (res) => {
+                const userId = firebase.auth().currentUser.uid;
+
+                db.collection("purchases").add({
+                    listingId: selectedProperty.id,
+                    userEmail: currentUserEmail,
+                    reference: res.reference,
+                    boughtAt: new Date()
+                }).then(() => {
+                    db.collection("listings").doc(selectedProperty.id).update({
+                        status: "sold",
+                        buyerId: userId
+                    }).then(() => {
+                        alert("Congratulations! You bought this property.");
+                        boughtListings.push(selectedProperty.id);
+
+                        // ✅ Update modal buttons to reflect sale
+                        const bookBtn = document.getElementById("bookBtn");
+                        const buyBtn = document.getElementById("buyBtn");
+
+                        bookBtn.disabled = true;
+                        bookBtn.innerText = "You Own This";
+                        buyBtn.style.display = "none";
+
+                        closeModal();
+                        loadBuys();
+                    });
+                });
+            }
+
+        });
+        handler.openIframe();
+    }
+
+
+    window.onload = async () => {
+        // await loadListings();
+    };
+
+
+    function logOut() {
+        let confirmLog = confirm('Are you sure you want to log out?');
+        if (confirmLog) {
+            window.justLoggedOut = true;
+            firebase.auth().signOut().then(() => {
+                alert('Log out successful');
+                window.location.href = 'login-page.html';
+            }).catch((error) => {
+                alert(error.message);
+            });
+        }
+    }
+
+
+</script>
